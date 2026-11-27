@@ -22,6 +22,11 @@ def main() -> None:
         raise ValueError("word must not be only whitespace")
     if len(WORD.split()) != 1:
         raise ValueError("entry must be exactly one word")
+    # The gate allows 1-24 characters; "exhausting" is 10. An ex's
+    # one-word verdict only stings if it is a single plain word, so
+    # digits, hyphens and punctuation are all refused here.
+    if not WORD.isalpha():
+        raise ValueError("entry must be a single plain word")
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
